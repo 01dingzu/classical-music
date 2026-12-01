@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古典乐速查表 · 分类 / 作品 / 年表 / 关系图</title>
+<style>
+ :root{--paper:#faf7f1;--paper-2:#f3eee4;--ink:#211d18;--ink-2:#4a423a;--ink-3:#7c7168;
+   --rule:#ddd3c4;--accent:#8a4b2a;--accent-2:#a8763f;--teal:#3f6a63;}
+ *{box-sizing:border-box}
+ html{scroll-behavior:smooth}
+ body{margin:0;background:var(--paper);color:var(--ink);
+   font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+   font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+ header{background:linear-gradient(180deg,#f3eee4,#faf7f1);border-bottom:1px solid var(--rule);
+   padding:34px 40px 22px}
+ .inner{max-width:1320px;margin:0 auto}
+ h1{font-family:"Songti SC","Source Han Serif SC",Georgia,serif;font-size:30px;margin:0 0 6px;letter-spacing:.04em}
+ .sub{color:var(--ink-3);font-size:13px;margin:0 0 18px}
+ .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+ .nav{display:flex;gap:6px;flex-wrap:wrap}
+ .nav a{font-size:12.5px;color:var(--ink-2);text-decoration:none;border:1px solid var(--rule);
+   background:#fffdf8;padding:5px 12px;border-radius:20px}
+ .nav a:hover{border-color:var(--accent);color:var(--accent)}
+ input[type=search]{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--rule);
+   border-radius:20px;background:#fffdf8;min-width:230px;outline:none}
+ input[type=search]:focus{border-color:var(--accent)}
+ main{max-width:1320px;margin:0 auto;padding:8px 40px 80px}
+ section{padding-top:34px}
+ h2{font-family:"Songti SC","Source Han Serif SC",Georgia,serif;font-size:22px;
+   border-bottom:2px solid var(--accent);padding-bottom:8px;margin:0 0 6px}
+ h2 .no{font:11px/1 -apple-system,system-ui,sans-serif;letter-spacing:.18em;color:var(--accent);
+   display:block;margin-bottom:6px}
+ .lead{color:var(--ink-3);font-size:13px;margin:0 0 16px}
+ h3{font-size:15px;margin:26px 0 8px;color:var(--ink-2)}
+ h3::before{content:"";display:inline-block;width:4px;height:14px;background:var(--accent-2);
+   margin-right:8px;vertical-align:-2px;border-radius:2px}
+ .scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:#fffdf8}
+ table.grid{border-collapse:collapse;width:100%;font-size:12.6px;line-height:1.65}
+ table.grid.wide{min-width:1420px;font-size:12.2px}
+ table.grid th{background:var(--paper-2);color:var(--ink-2);font-weight:600;text-align:left;
+   padding:9px 11px;border-bottom:1px solid var(--rule);white-space:nowrap;position:sticky;top:0;z-index:2}
+ table.grid td{padding:8px 11px;border-bottom:1px solid #eee7db;vertical-align:top;color:var(--ink-2)}
+ table.grid td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+ table.grid tbody tr:hover{background:#f8f2e8}
+ table.grid tbody tr[data-era="巴洛克"] td:first-child{border-left:3px solid #a8763f}
+ table.grid tbody tr[data-era="古典"] td:first-child{border-left:3px solid #8a4b2a}
+ table.grid tbody tr[data-era="浪漫"] td:first-child{border-left:3px solid #a34b3f}
+ table.grid tbody tr[data-era="民族"] td:first-child{border-left:3px solid #3f6a63}
+ table.grid tbody tr[data-era="现代"] td:first-child{border-left:3px solid #4a5f8a}
+ .chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+ .chip{font:inherit;font-size:12.5px;padding:5px 13px;border:1px solid var(--rule);background:#fffdf8;
+   border-radius:18px;cursor:pointer;color:var(--ink-2)}
+ .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+ .chart{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#faf7f1}
+ .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:12.2px;color:var(--ink-2)}
+ .lg{display:flex;align-items:center;gap:6px}
+ .lg i{width:20px;height:3px;border-radius:2px;display:inline-block}
+ .note{background:var(--paper-2);border-left:3px solid var(--accent-2);padding:11px 15px;
+   border-radius:0 6px 6px 0;font-size:12.8px;color:var(--ink-2);margin:14px 0}
+ .note b{color:var(--accent)}
+ .hint{font-size:11.8px;color:var(--ink-3);margin:0 0 7px;letter-spacing:.02em}
+ .dim{opacity:.12}
+ .edge.on{opacity:1;stroke-width:2.6}
+ .node.on rect{stroke-width:2.6}
+ footer{border-top:1px solid var(--rule);padding:22px 40px 40px;color:var(--ink-3);font-size:12px;
+   max-width:1320px;margin:0 auto}
+ @media print{header{padding:16px} main{padding:0 16px} .chips,.tools{display:none}
+   .scroll{overflow:visible} table.grid.wide{min-width:0;font-size:9px}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <h1>古典乐速查表</h1>
+  <p class="sub">分类 · 作曲家作品分类 · 年表 · 关系图　｜　36 位作曲家 · 5 个时期 · 与《古典乐使用者手册》同一套口径</p>
+  <div class="tools">
+    <div class="nav"><a href="#s1">① 分类</a><a href="#s2">② 作品分类</a><a href="#s3">③ 年表</a><a href="#s4">④ 关系图</a></div>
+    <input type="search" id="q" placeholder="搜索作曲家 / 曲名 / 体裁，回车不过滤也可">
+  </div>
+</div></header>
+
+<main>
+<section id="s1">
+  <h2><span class="no">SECTION 01</span>古典乐的分类</h2>
+  <p class="lead">体裁不是标签，而是关于<b>长度、编制、结构、场合</b>的一套约定。四张表：体裁总图、性格小品、六段断代、作品编号体系。</p>
+  <h3>1.1 体裁总表</h3>
+  <div class="scroll"><table id="" class="grid">
+<thead><tr>
+<th>大类</th>
+<th>体裁</th>
+<th>编制</th>
+<th>典型时长</th>
+<th>核心结构</th>
+<th>代表曲目</th>
+</tr></thead><tbody>
+<tr data-filter="1"><td>管弦乐</td><td>交响曲 Symphony</td><td>全乐团</td><td>25–90 分钟</td><td>四乐章，首乐章奏鸣曲式</td><td>海顿第 94《惊愕》；贝多芬第 5、第 9；马勒第 1</td></tr>
+<tr data-filter="1"><td>管弦乐</td><td>协奏曲 Concerto</td><td>独奏 + 乐团</td><td>20–45 分钟</td><td>三乐章，首乐章双呈示部 + 华彩</td><td>贝多芬 D 大调小提琴协奏曲；莫扎特 K.622；拉赫玛尼诺夫第 2</td></tr>
+<tr data-filter="1"><td>管弦乐</td><td>交响诗 Symphonic Poem</td><td>全乐团</td><td>8–25 分钟</td><td>单乐章，依附文学/画面，主题变形</td><td>李斯特《前奏曲》；斯美塔那《沃尔塔瓦河》；理查·施特劳斯《查拉图斯特拉如是说》</td></tr>
+<tr data-filter="1"><td>管弦乐</td><td>序曲 Overture</td><td>全乐团</td><td>6–15 分钟</td><td>单乐章，奏鸣曲式或自由</td><td>门德尔松《仲夏夜之梦》；柴可夫斯基《1812 序曲》；勃拉姆斯《学院节庆序曲》</td></tr>
+<tr data-filter="1"><td>管弦乐</td><td>组曲 Suite</td><td>全乐团 / 小编制</td><td>12–40 分钟</td><td>多段并置，舞曲或戏剧配乐</td><td>巴赫《管弦乐组曲》；格里格《培尔·金特》；霍尔斯特《行星组曲》</td></tr>
+<tr data-filter="1"><td>室内乐</td><td>弦乐四重奏</td><td>2 小提琴 + 中提 + 大提</td><td>20–40 分钟</td><td>四乐章，四声部平等对话</td><td>海顿 Op.76；贝多芬晚期 Op.127–135；巴托克六首</td></tr>
+<tr data-filter="1"><td>室内乐</td><td>钢琴三重奏 / 五重奏</td><td>钢琴 + 弦乐</td><td>20–45 分钟</td><td>四乐章，钢琴与弦乐互为主从</td><td>舒伯特《鳟鱼五重奏》；勃拉姆斯 Op.34；德沃夏克《杜姆卡》</td></tr>
+<tr data-filter="1"><td>室内乐</td><td>奏鸣曲 Sonata</td><td>独奏 / 独奏 + 钢琴</td><td>15–40 分钟</td><td>三或四乐章，首乐章奏鸣曲式</td><td>贝多芬 32 首钢琴奏鸣曲；莫扎特 K.331；巴赫无伴奏小提琴奏鸣曲</td></tr>
+<tr data-filter="1"><td>独奏</td><td>练习曲 / 前奏曲 / 夜曲等</td><td>单件乐器</td><td>1–8 分钟</td><td>单段，性格小品</td><td>肖邦 24 首前奏曲；巴赫《平均律》；德彪西《前奏曲集》</td></tr>
+<tr data-filter="1"><td>声乐</td><td>歌剧 Opera</td><td>歌手 + 乐团 + 舞台</td><td>2–4 小时</td><td>分幕，咏叹调 + 宣叙调</td><td>莫扎特《费加罗的婚礼》；威尔第《茶花女》；瓦格纳《指环》</td></tr>
+<tr data-filter="1"><td>声乐</td><td>清唱剧 Oratorio</td><td>独唱 + 合唱 + 乐团</td><td>1.5–3 小时</td><td>分曲，无舞台动作</td><td>亨德尔《弥赛亚》；海顿《创世纪》；门德尔松《以利亚》</td></tr>
+<tr data-filter="1"><td>声乐</td><td>弥撒 / 安魂曲</td><td>独唱 + 合唱 + 乐团</td><td>45–90 分钟</td><td>固定拉丁经文五段以上</td><td>巴赫《b 小调弥撒》；莫扎特《安魂曲》；勃拉姆斯《德意志安魂曲》</td></tr>
+<tr data-filter="1"><td>声乐</td><td>艺术歌曲 Lied</td><td>声乐 + 钢琴</td><td>2–6 分钟/首</td><td>单曲，诗与钢琴同等重要</td><td>舒伯特《魔王》《冬之旅》；舒曼《诗人之恋》；马勒《亡儿之歌》</td></tr>
+<tr data-filter="1"><td>舞台</td><td>芭蕾 Ballet</td><td>乐团 + 舞者</td><td>30 分钟–2.5 小时</td><td>分场，舞曲串联</td><td>柴可夫斯基《天鹅湖》《胡桃夹子》；斯特拉文斯基《春之祭》；普罗科菲耶夫《罗密欧与朱丽叶》</td></tr>
+</tbody></table></div>
+  <h3>1.2 键盘与独奏：性格小品</h3>
+  <div class="scroll"><table id="" class="grid">
+<thead><tr>
+<th>体裁</th>
+<th>原意 / 特征</th>
+<th>代表人物</th>
+<th>代表曲目</th>
+</tr></thead><tbody>
+<tr data-filter="1"><td>练习曲 Étude</td><td>为一个技术难点而写，肖邦之后兼具艺术性</td><td>肖邦、李斯特、德彪西</td><td>肖邦 Op.10 / Op.25；李斯特《超技练习曲》</td></tr>
+<tr data-filter="1"><td>前奏曲 Prélude</td><td>原本是赋格前的引子，肖邦之后独立</td><td>巴赫、肖邦、德彪西、拉赫玛尼诺夫</td><td>巴赫《平均律》；肖邦 24 首 Op.28；德彪西两集</td></tr>
+<tr data-filter="1"><td>夜曲 Nocturne</td><td>菲尔德创立，歌唱性旋律 + 分解和弦伴奏</td><td>肖邦、福雷、斯克里亚宾</td><td>肖邦 21 首；福雷 13 首</td></tr>
+<tr data-filter="1"><td>叙事曲 Ballade</td><td>把文学叙事搬进器乐，单乐章但有故事感</td><td>肖邦、勃拉姆斯、格里格</td><td>肖邦四首；勃拉姆斯 Op.10</td></tr>
+<tr data-filter="1"><td>谐谑曲 Scherzo</td><td>原为交响曲第三乐章，肖邦让它独立</td><td>肖邦、勃拉姆斯</td><td>肖邦四首；贝多芬第九第二乐章（原型）</td></tr>
+<tr data-filter="1"><td>即兴曲 Impromptu</td><td>看似随意，实则精密</td><td>舒伯特、肖邦、福雷</td><td>舒伯特 D.899 / D.935；肖邦《幻想即兴曲》Op.66</td></tr>
+<tr data-filter="1"><td>变奏曲 Variations</td><td>主题 + 若干变奏，最古老的炫技场</td><td>巴赫、贝多芬、勃拉姆斯、拉赫玛尼诺夫</td><td>巴赫《哥德堡》；贝多芬《迪亚贝利》；《帕格尼尼主题狂想曲》</td></tr>
+<tr data-filter="1"><td>民族舞曲</td><td>玛祖卡、波罗乃兹、圆舞曲、匈牙利舞曲</td><td>肖邦、李斯特、勃拉姆斯、德沃夏克、格里格</td><td>肖邦玛祖卡；勃拉姆斯《匈牙利舞曲》；德沃夏克《斯拉夫舞曲》</td></tr>
+<tr data-filter="1"><td>托卡塔 / 赋格</td><td>触键技巧 / 严格模仿对位</td><td>巴赫、布克斯特胡德</td><td>巴赫 BWV 565；BWV 846–893《平均律》</td></tr>
+</tbody></table></div>
+  <h3>1.3 六段断代</h3>
+  <div class="scroll"><table id="" class="grid">
+<thead><tr>
+<th>时期</th>
+<th>年代</th>
+<th>核心特征</th>
+<th>代表人物</th>
+<th>关键词</th>
+</tr></thead><tbody>
+<tr data-filter="1"><td>中世纪</td><td>约 500–1400</td><td>单声圣咏 → 复调萌芽</td><td>格里高利圣咏、奥尔加农</td><td>—</td></tr>
+<tr data-filter="1"><td>文艺复兴</td><td>约 1400–1600</td><td>多声部人声、模仿对位</td><td>帕莱斯特里那、若斯坎、蒙特威尔第（早期）</td><td>牧歌、经文歌</td></tr>
+<tr data-filter="1"><td>巴洛克</td><td>约 1600–1750</td><td>数字低音、协奏曲、歌剧诞生、调性确立</td><td>蒙特威尔第、维瓦尔第、巴赫、亨德尔</td><td>通奏低音、赋格、大协奏曲</td></tr>
+<tr data-filter="1"><td>古典主义</td><td>约 1750–1820</td><td>奏鸣曲式、交响曲四乐章、主调音乐</td><td>格鲁克、海顿、莫扎特、贝多芬</td><td>奏鸣曲式、弦乐四重奏、华丽风格</td></tr>
+<tr data-filter="1"><td>浪漫主义</td><td>约 1820–1900</td><td>个人情感、标题音乐、和声扩张、民族乐派</td><td>舒伯特到马勒、瓦格纳、威尔第、勃拉姆斯</td><td>交响诗、艺术歌曲、主导动机、性格小品</td></tr>
+<tr data-filter="1"><td>20 世纪及以后</td><td>1900–</td><td>调性瓦解、录音与电影、多元并存</td><td>德彪西、勋伯格、斯特拉文斯基、巴托克、肖斯塔科维奇</td><td>印象主义、十二音、新古典、民族音乐学</td></tr>
+</tbody></table></div>
+  <h3>1.4 作品编号体系（看到缩写就知道是谁）</h3>
+  <div class="scroll"><table id="" class="grid">
+<thead><tr>
+<th>缩写</th>
+<th>全称 / 编目者</th>
+<th>用于</th>
+<th>示例</th>
+</tr></thead><tbody>
+<tr data-filter="1"><td>Op.</td><td>Opus，作品号（出版顺序）</td><td>19 世纪起绝大多数作曲家</td><td>肖邦《夜曲》Op.9 No.2</td></tr>
+<tr data-filter="1"><td>Op. posth.</td><td>Opus posthumum，遗作</td><td>生前未出版、死后补编</td><td>肖邦《幻想即兴曲》Op.66</td></tr>
+<tr data-filter="1"><td>WoO</td><td>Werk ohne Opuszahl，无作品号作品</td><td>贝多芬未编号作品</td><td>《致爱丽丝》WoO 59</td></tr>
+<tr data-filter="1"><td>BWV</td><td>Bach-Werke-Verzeichnis（Schmieder 编）</td><td>巴赫全部作品</td><td>《G 弦上的咏叹调》出自 BWV 1068</td></tr>
+<tr data-filter="1"><td>K. / KV</td><td>Köchel-Verzeichnis，克歇尔目录</td><td>莫扎特全部作品</td><td>《单簧管协奏曲》K.622</td></tr>
+<tr data-filter="1"><td>Hob.</td><td>Hoboken 目录</td><td>海顿全部作品</td><td>《惊愕交响曲》Hob.I:94</td></tr>
+<tr data-filter="1"><td>D.</td><td>Deutsch 目录</td><td>舒伯特全部作品</td><td>《未完成交响曲》D.759</td></tr>
+<tr data-filter="1"><td>RV</td><td>Ryom-Verzeichnis</td><td>维瓦尔第</td><td>《四季·春》RV 269</td></tr>
+<tr data-filter="1"><td>HWV</td><td>Händel-Werke-Verzeichnis</td><td>亨德尔</td><td>《弥赛亚》HWV 56</td></tr>
+<tr data-filter="1"><td>Sz.</td><td>Szőllősy 目录</td><td>巴托克</td><td>《乐队协奏曲》Sz.116</td></tr>
+<tr data-filter="1"><td>Anh.</td><td>Anhang，附录（真伪存疑）</td><td>各家通用</td><td>贝多芬 Anh. 5</td></tr>
+</tbody></table></div>
+  <div class="note"><b>命名法一句话：</b>「作曲家《体裁 + 调性》作品号」→「贝多芬《c 小调第五交响曲》Op.67」。编号是<b>出版顺序</b>不是创作顺序；<b>BWV 想巴赫、K. 想莫扎特、Hob. 想海顿、D. 想舒伯特、RV 想维瓦尔第、HWV 想亨德尔</b>，这六个对上，八成曲名就能读。别名（月光、命运、朱庇特）绝大多数是后人或出版商加的，不是作曲家本人命名。</div>
+</section>
+
+<section id="s2">
+  <h2><span class="no">SECTION 02</span>知名作曲家的作品分类</h2>
+  <p class="lead">36 人 × 8 类体裁的代表作矩阵。<b>「—」表示该体裁没有重要作品，本身就是信息</b>（肖邦几乎不写交响曲，瓦格纳不写交响曲）。点时期按钮筛选，或在顶部搜索框直接搜曲名。</p>
+  <div class="chips"><button class="chip on" data-era="all">全部 36 人</button><button class="chip" data-era="巴洛克">巴洛克</button><button class="chip" data-era="古典">古典主义</button><button class="chip" data-era="浪漫">浪漫主义</button><button class="chip" data-era="民族">民族乐派</button><button class="chip" data-era="现代">印象派 · 20 世纪</button></div>
+  <p class="hint">↔ 表格共 9 列，窗口较窄时可左右滚动查看末尾两列；选中整张表复制即可贴进飞书多维表。</p>
+  <div class="scroll"><table id="compTable" class="grid wide">
+<thead><tr>
+<th>作曲家</th>
+<th>生卒</th>
+<th>地区 · 时期</th>
+<th>交响曲 / 管弦乐</th>
+<th>协奏曲</th>
+<th>室内乐与奏鸣曲</th>
+<th>键盘独奏</th>
+<th>歌剧 · 歌曲 · 合唱</th>
+<th>交响诗 / 组曲 / 其他</th>
+</tr></thead><tbody>
+<tr data-filter="1" data-era="巴洛克"><td>蒙特威尔第</td><td>1567–1643</td><td>意大利 · 巴洛克</td><td>—</td><td>—</td><td>—</td><td>—</td><td>歌剧《奥菲欧》(1607)、《波佩亚的加冕》(1642)；牧歌集</td><td>《真福童贞女的晚祷》(1610)</td></tr>
+<tr data-filter="1" data-era="巴洛克"><td>维瓦尔第</td><td>1678–1741</td><td>意大利 · 巴洛克</td><td>—</td><td>《四季》RV 269 等 500 余首协奏曲；曼陀林、大提琴协奏曲</td><td>室内奏鸣曲、三重奏鸣曲</td><td>—</td><td>歌剧、康塔塔、经文歌；《荣耀颂》RV 589</td><td>《和谐的灵感》Op.3（协奏曲集）</td></tr>
+<tr data-filter="1" data-era="巴洛克"><td>J.S. 巴赫</td><td>1685–1750</td><td>德意志 · 巴洛克</td><td>《勃兰登堡协奏曲》BWV 1046–51；4 首管弦乐组曲</td><td>小提琴协奏曲 BWV 1041/1042；羽管键琴协奏曲 BWV 1052 起</td><td>6 首无伴奏小提琴奏鸣曲与帕蒂塔；6 首大提琴组曲；《音乐的奉献》</td><td>《平均律键盘曲集》两卷；《哥德堡变奏曲》BWV 988；《赋格的艺术》</td><td>《马太受难曲》《b 小调弥撒》《圣诞节清唱剧》；200 余首康塔塔</td><td>《G 弦上的咏叹调》BWV 1068；《托卡塔与赋格》BWV 565</td></tr>
+<tr data-filter="1" data-era="巴洛克"><td>亨德尔</td><td>1685–1759</td><td>德裔英国 · 巴洛克</td><td>《水上音乐》《皇家焰火音乐》；大协奏曲 Op.6</td><td>管风琴协奏曲 Op.4 / Op.7</td><td>三重奏鸣曲、长笛奏鸣曲</td><td>8 套羽管键琴组曲；《和谐的铁匠》</td><td>清唱剧《弥赛亚》(1742)、《以色列人在埃及》；歌剧《朱利奥·凯撒》</td><td>—</td></tr>
+<tr data-filter="1" data-era="古典"><td>格鲁克</td><td>1714–1787</td><td>德意志 · 古典主义</td><td>—</td><td>—</td><td>—</td><td>—</td><td>歌剧《奥菲欧与尤丽狄茜》(1762)、《阿尔切斯特》《伊菲姬尼在陶里德》</td><td>歌剧改革：削弱炫技、让音乐服务戏剧</td></tr>
+<tr data-filter="1" data-era="古典"><td>海顿</td><td>1732–1809</td><td>奥地利 · 古典主义</td><td>104 部交响曲：第 94《惊愕》、第 101《时钟》、第 104《伦敦》</td><td>C / D 大调大提琴协奏曲；降 E 大调小号协奏曲</td><td>68 首弦乐四重奏（Op.76「皇帝」）；钢琴三重奏</td><td>约 60 首钢琴奏鸣曲</td><td>清唱剧《创世纪》《四季》；弥撒曲</td><td>确立交响曲四乐章与弦乐四重奏编制</td></tr>
+<tr data-filter="1" data-era="古典"><td>莫扎特</td><td>1756–1791</td><td>奥地利 · 古典主义</td><td>41 部交响曲：第 40 g 小调、第 41《朱庇特》</td><td>27 部钢琴协奏曲（K.466 / K.488 / K.595）；小提琴协奏曲；K.622 单簧管；K.299 长笛与竖琴</td><td>6 首「海顿四重奏」K.387 起；弦乐五重奏 K.515/516</td><td>钢琴奏鸣曲 K.331（土耳其进行曲）、K.545；幻想曲与变奏曲</td><td>歌剧《费加罗的婚礼》《唐璜》《女人心》《魔笛》；《安魂曲》K.626</td><td>《弦乐小夜曲》K.525</td></tr>
+<tr data-filter="1" data-era="古典"><td>贝多芬</td><td>1770–1827</td><td>德意志 · 古典主义</td><td>9 部交响曲：第 3《英雄》、第 5、第 6《田园》、第 9《合唱》</td><td>5 部钢琴协奏曲（第 5《皇帝》）；D 大调小提琴协奏曲 Op.61；三重协奏曲</td><td>16 首弦乐四重奏（晚期 Op.127–135）；32 首钢琴奏鸣曲；《大公》三重奏</td><td>《致爱丽丝》WoO 59；《迪亚贝利变奏曲》Op.120</td><td>歌剧《费黛里奥》；《庄严弥撒》Op.123</td><td>序曲《埃格蒙特》《莱奥诺拉》第 3、《科里奥兰》</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>舒伯特</td><td>1797–1828</td><td>奥地利 · 浪漫主义</td><td>第 8《未完成》D.759、第 9《伟大》</td><td>—</td><td>《鳟鱼五重奏》D.667；C 大调弦乐五重奏 D.956；《死神与少女》四重奏；钢琴三重奏 D.898/929</td><td>钢琴奏鸣曲 D.960；8 首即兴曲；《流浪者幻想曲》D.760</td><td>600 余首艺术歌曲：《魔王》《冬之旅》《美丽的磨坊女》；《圣母颂》</td><td>《罗莎蒙德》戏剧配乐</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>柏辽兹</td><td>1803–1869</td><td>法国 · 浪漫主义</td><td>《幻想交响曲》Op.14；《哈罗尔德在意大利》；戏剧交响曲《罗密欧与朱丽叶》</td><td>—</td><td>—</td><td>—</td><td>歌剧《特洛伊人》；《浮士德的沉沦》；《安魂曲》《感恩赞》</td><td>《罗马狂欢节》序曲；《配器法与管弦乐研究》(1843)</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>门德尔松</td><td>1809–1847</td><td>德意志 · 浪漫主义</td><td>第 3《苏格兰》、第 4《意大利》、第 5《宗教改革》</td><td>e 小调小提琴协奏曲 Op.64；两首钢琴协奏曲</td><td>弦乐八重奏 Op.20；弦乐四重奏 Op.44；钢琴三重奏</td><td>8 卷《无词歌》；《庄严变奏曲》</td><td>清唱剧《以利亚》《圣保罗》；《仲夏夜之梦》配乐（含婚礼进行曲）</td><td>序曲《赫布里底群岛》（芬格尔洞）、《平静的海与幸福的航行》</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>肖邦</td><td>1810–1849</td><td>波兰／法国 · 浪漫主义</td><td>—</td><td>e 小调第 1、f 小调第 2 钢琴协奏曲</td><td>g 小调大提琴奏鸣曲 Op.65；钢琴三重奏 Op.8</td><td>21 首夜曲；24 首前奏曲 Op.28；24 首练习曲 Op.10/25；4 首叙事曲；4 首谐谑曲；波兰舞曲、玛祖卡；第 2/3 奏鸣曲</td><td>—</td><td>—</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>舒曼</td><td>1810–1856</td><td>德意志 · 浪漫主义</td><td>4 部交响曲（第 1《春天》、第 3《莱茵》）</td><td>a 小调钢琴协奏曲 Op.54；大提琴协奏曲</td><td>钢琴五重奏 Op.44；钢琴四重奏；3 首弦乐四重奏；小提琴奏鸣曲</td><td>《童年情景》Op.15、《克莱斯勒偶记》《狂欢节》《交响练习曲》《森林情景》</td><td>声乐套曲《诗人之恋》《妇女的爱情与生活》；《天堂与仙子》</td><td>创办《新音乐杂志》，以笔名「弗洛雷斯坦／欧塞比乌斯」写乐评</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>李斯特</td><td>1811–1886</td><td>匈牙利 · 浪漫主义</td><td>《浮士德交响曲》《但丁交响曲》</td><td>降 E 大调第 1、A 大调第 2 钢琴协奏曲；《死之舞》</td><td>《但丁奏鸣曲》（钢琴独奏标题作）</td><td>b 小调奏鸣曲；12 首《超技练习曲》；19 首《匈牙利狂想曲》；3 首《爱之梦》；《旅行岁月》</td><td>清唱剧《圣伊丽莎白轶事》《基督》</td><td>发明交响诗：13 首（《前奏曲》《塔索》《马捷帕》）；《梅菲斯特圆舞曲》</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>瓦格纳</td><td>1813–1883</td><td>德意志 · 浪漫主义</td><td>—</td><td>—</td><td>—</td><td>—</td><td>乐剧《尼伯龙根的指环》四联剧、《特里斯坦与伊索尔德》《帕西法尔》《罗恩格林》《名歌手》</td><td>《齐格弗里德牧歌》；无终旋律 + 主导动机 + 整体艺术（Gesamtkunstwerk）</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>威尔第</td><td>1813–1901</td><td>意大利 · 浪漫主义</td><td>—</td><td>—</td><td>e 小调弦乐四重奏</td><td>—</td><td>歌剧《纳布科》《弄臣》《游吟诗人》《茶花女》《阿依达》《奥赛罗》《法尔斯塔夫》；《安魂曲》</td><td>—</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>布鲁克纳</td><td>1824–1896</td><td>奥地利 · 浪漫主义</td><td>9 部交响曲（第 4《浪漫》、第 7、第 8、第 9 未完成）</td><td>—</td><td>弦乐五重奏；弦乐四重奏</td><td>—</td><td>三首弥撒、《感恩赞》、经文歌《基督降生》</td><td>管风琴即兴出身，把「瓦格纳式」音响块面搬进交响曲</td></tr>
+<tr data-filter="1" data-era="民族"><td>斯美塔那</td><td>1824–1884</td><td>捷克 · 民族乐派</td><td>交响诗套曲《我的祖国》（《沃尔塔瓦河》《波希米亚的平原与森林》）</td><td>—</td><td>e 小调弦乐四重奏《我的一生》；钢琴三重奏</td><td>《捷克舞曲》</td><td>歌剧《被出卖的新嫁娘》《达利波》</td><td>捷克民族音乐的奠基人</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>勃拉姆斯</td><td>1833–1897</td><td>德意志 · 浪漫主义</td><td>4 部交响曲；《海顿主题变奏曲》</td><td>D 大调小提琴协奏曲 Op.77；第 1/2 钢琴协奏曲；a 小调双重协奏曲</td><td>钢琴五重奏 Op.34；单簧管五重奏 Op.115；两首弦乐六重奏；3 首小提琴奏鸣曲</td><td>《匈牙利舞曲》；《亨德尔主题变奏曲》Op.24；《帕格尼尼主题变奏曲》；晚期小品 Op.116–119</td><td>《德意志安魂曲》Op.45；《四首严肃的歌》；《女低音狂想曲》</td><td>《学院节庆序曲》《悲剧序曲》</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>圣桑</td><td>1835–1921</td><td>法国 · 浪漫主义</td><td>第 3 交响曲《管风琴》</td><td>第 2/4/5 钢琴协奏曲；第 3 小提琴协奏曲；第 1 大提琴协奏曲；《引子与回旋随想曲》</td><td>钢琴三重奏；弦乐四重奏；小提琴奏鸣曲</td><td>—</td><td>歌剧《参孙与达丽拉》；《圣诞清唱剧》</td><td>《动物狂欢节》（含《天鹅》）、《骷髅之舞》《奥姆法尔的纺车》</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>比才</td><td>1838–1875</td><td>法国 · 浪漫主义</td><td>C 大调交响曲</td><td>—</td><td>—</td><td>《儿童游戏》（双钢琴）</td><td>歌剧《卡门》(1875)、《采珠人》《美丽的珀斯姑娘》</td><td>《阿莱城姑娘》第 1/2 组曲；《罗马》组曲</td></tr>
+<tr data-filter="1" data-era="民族"><td>穆索尔斯基</td><td>1839–1881</td><td>俄国 · 民族乐派</td><td>《荒山之夜》（后由里姆斯基整理配器）</td><td>—</td><td>—</td><td>《图画展览会》(1874，钢琴组曲；拉威尔 1922 配器版最著名)</td><td>歌剧《鲍里斯·戈杜诺夫》《霍万兴那》；声乐套曲《育儿室》《死之歌舞》</td><td>「五人团」成员、公务员出身；语言朗诵调直接影响德彪西</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>柴可夫斯基</td><td>1840–1893</td><td>俄国 · 浪漫主义</td><td>6 部交响曲：第 4、第 5、第 6《悲怆》；《曼弗雷德交响曲》</td><td>降 b 小调第 1 钢琴协奏曲；D 大调小提琴协奏曲；《洛可可主题变奏曲》</td><td>第 1 弦乐四重奏（含《如歌的行板》）；a 小调钢琴三重奏</td><td>《四季》Op.37a；钢琴小品</td><td>歌剧《叶甫盖尼·奥涅金》《黑桃皇后》</td><td>芭蕾《天鹅湖》《睡美人》《胡桃夹子》；《1812 序曲》《罗密欧与朱丽叶》《意大利随想曲》</td></tr>
+<tr data-filter="1" data-era="民族"><td>德沃夏克</td><td>1841–1904</td><td>捷克 · 民族乐派</td><td>9 部交响曲：第 9《自新大陆》、第 7、第 8；《交响变奏曲》</td><td>b 小调大提琴协奏曲 Op.104；a 小调小提琴协奏曲</td><td>第 12 弦乐四重奏《美国》；《杜姆卡》钢琴三重奏 Op.90；弦乐小夜曲</td><td>《斯拉夫舞曲》（原为钢琴四手联弹）</td><td>《圣母悼歌》《安魂曲》；歌剧《水仙女》</td><td>《斯拉夫舞曲》Op.46/72；交响诗《水妖》《正午女巫》</td></tr>
+<tr data-filter="1" data-era="民族"><td>格里格</td><td>1843–1907</td><td>挪威 · 民族乐派</td><td>c 小调交响曲（早期）</td><td>a 小调钢琴协奏曲 Op.16</td><td>g 小调弦乐四重奏 Op.27；3 首小提琴奏鸣曲；大提琴奏鸣曲</td><td>10 集《抒情小品》（《致春天》《特罗尔豪根的婚礼日》）</td><td>艺术歌曲；《培尔·金特》戏剧配乐</td><td>《培尔·金特》第 1/2 组曲（《晨景》《在山魔王的殿堂》）；《霍尔堡组曲》</td></tr>
+<tr data-filter="1" data-era="民族"><td>里姆斯基-科萨科夫</td><td>1844–1908</td><td>俄国 · 民族乐派</td><td>《天方夜谭》Op.35；《西班牙随想曲》Op.34；《俄罗斯复活节序曲》</td><td>—</td><td>弦乐四重奏；钢琴三重奏</td><td>—</td><td>歌剧《金鸡》《萨特阔》《雪姑娘》《沙皇的新娘》</td><td>《野蜂飞舞》；《配器法原理》；整理穆索尔斯基、鲍罗丁遗作</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>马勒</td><td>1860–1911</td><td>奥地利 · 浪漫主义</td><td>9 部交响曲 + 第 10 未完成；第 8《千人交响曲》；第 1《泰坦》、第 5</td><td>—</td><td>—</td><td>—</td><td>《大地之歌》；声乐套曲《旅人之歌》《少年魔角》《亡儿之歌》《吕克特歌曲》</td><td>把歌曲、进行曲、民间舞曲与自然声响全塞进交响曲</td></tr>
+<tr data-filter="1" data-era="现代"><td>德彪西</td><td>1862–1918</td><td>法国 · 印象派 · 20 世纪</td><td>《牧神午后前奏曲》《大海》《夜曲三首》《伊贝利亚》</td><td>—（《第一狂想曲》单簧管与乐队）</td><td>g 小调弦乐四重奏 Op.10；大提琴奏鸣曲；《长笛、中提琴与竖琴奏鸣曲》</td><td>《前奏曲集》两卷；《版画》《意象集》《12 首练习曲》《儿童园地》；《月光》出自《贝加马斯克组曲》</td><td>歌剧《佩利亚斯与梅丽桑德》；《圣塞巴斯蒂安的殉难》</td><td>1889 年巴黎世博会听到爪哇甘美兰；本人否认「印象派」这个标签</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>理查·施特劳斯</td><td>1864–1949</td><td>德意志 · 浪漫主义</td><td>《阿尔卑斯交响曲》《家庭交响曲》</td><td>两首圆号协奏曲；双簧管协奏曲 (1945)；《唐吉诃德》（大提琴与乐队）</td><td>小提琴奏鸣曲；大提琴奏鸣曲</td><td>—</td><td>歌剧《莎乐美》《埃莱克特拉》《玫瑰骑士》；《最后四首歌》</td><td>交响诗《唐璜》《蒂尔的恶作剧》《查拉图斯特拉如是说》《死与净化》《英雄生涯》</td></tr>
+<tr data-filter="1" data-era="民族"><td>西贝柳斯</td><td>1865–1957</td><td>芬兰 · 民族乐派</td><td>7 部交响曲（第 2、第 5、第 7）；《库勒沃》</td><td>d 小调小提琴协奏曲 Op.47</td><td>d 小调弦乐四重奏《亲密的声音》</td><td>钢琴小品</td><td>合唱与艺术歌曲</td><td>《芬兰颂》《卡累利阿组曲》《塔皮奥拉》《图奥内拉的天鹅》《悲伤圆舞曲》</td></tr>
+<tr data-filter="1" data-era="现代"><td>勋伯格</td><td>1874–1951</td><td>奥地利 · 印象派 · 20 世纪</td><td>《管弦乐五首》Op.16；《室内交响曲》第 1/2</td><td>钢琴协奏曲 Op.42；小提琴协奏曲 Op.36</td><td>《升华之夜》Op.4（弦乐六重奏）；4 首弦乐四重奏；《月迷彼埃罗》Op.21</td><td>《钢琴组曲》Op.25（首部完整十二音作品）；《六首小曲》Op.19</td><td>歌剧《摩西与亚伦》《期待》；《一个华沙的幸存者》Op.46；《古雷之歌》</td><td>1908 年前后放弃调性 → 1920s 建立十二音；「第二维也纳乐派」教出贝尔格、韦伯恩</td></tr>
+<tr data-filter="1" data-era="现代"><td>拉威尔</td><td>1875–1937</td><td>法国 · 印象派 · 20 世纪</td><td>《西班牙狂想曲》《波莱罗》《鹅妈妈组曲》《达夫尼与克罗埃》第 1/2 组曲</td><td>G 大调钢琴协奏曲；D 大调《左手》钢琴协奏曲</td><td>F 大调弦乐四重奏；小提琴与大提琴奏鸣曲；钢琴三重奏</td><td>《夜之幽灵》《镜子》《库普兰之墓》《小奏鸣曲》《高贵而伤感的圆舞曲》</td><td>歌剧《西班牙时刻》《孩子与魔法》；声乐套曲《舍赫拉查德》</td><td>为穆索尔斯基《图画展览会》配器（1922，最通行的版本）</td></tr>
+<tr data-filter="1" data-era="现代"><td>巴托克</td><td>1881–1945</td><td>匈牙利 · 印象派 · 20 世纪</td><td>《乐队协奏曲》Sz.116；《弦乐、打击乐与钢片琴音乐》Sz.106；《嬉游曲》</td><td>3 首钢琴协奏曲；第 2 小提琴协奏曲；中提琴协奏曲（未完成）</td><td>6 首弦乐四重奏；两首小提琴奏鸣曲</td><td>《小宇宙》Sz.107（153 首渐进教材）；《野蛮的快板》《罗马尼亚民间舞曲》</td><td>歌剧《蓝胡子公爵的城堡》；《世俗康塔塔》</td><td>与科达伊系统采集匈牙利／罗马尼亚民歌，民族音乐学奠基人</td></tr>
+<tr data-filter="1" data-era="现代"><td>斯特拉文斯基</td><td>1882–1971</td><td>俄国／美国 · 印象派 · 20 世纪</td><td>《诗篇交响曲》《三乐章交响曲》；芭蕾《火鸟》《彼得鲁什卡》《春之祭》</td><td>小提琴协奏曲；钢琴与乐队《随想曲》</td><td>《士兵的故事》组曲；七重奏</td><td>《彼得鲁什卡》三乐章（钢琴改编）；双钢琴奏鸣曲</td><td>歌剧《浪子的历程》；《俄狄浦斯王》；《弥撒》</td><td>三次换语：俄罗斯时期 → 新古典《普契尼拉》 → 晚年序列；1913《春之祭》首演骚乱</td></tr>
+<tr data-filter="1" data-era="现代"><td>普罗科菲耶夫</td><td>1891–1953</td><td>俄国／苏联 · 印象派 · 20 世纪</td><td>7 部交响曲：第 1《古典》、第 5、第 6；《斯基泰组曲》</td><td>5 首钢琴协奏曲（第 3 最著名）；两首小提琴协奏曲；大提琴协奏曲</td><td>两首弦乐四重奏；小提琴奏鸣曲；长笛奏鸣曲</td><td>9 首钢琴奏鸣曲（第 7「斯大林格勒」）；《瞬息的幻想》</td><td>歌剧《战争与和平》《三橙之恋》；清唱剧《亚历山大·涅夫斯基》</td><td>芭蕾《罗密欧与朱丽叶》《灰姑娘》；交响童话《彼得与狼》</td></tr>
+<tr data-filter="1" data-era="现代"><td>肖斯塔科维奇</td><td>1906–1975</td><td>苏联 · 印象派 · 20 世纪</td><td>15 部交响曲：第 1、第 5、第 7《列宁格勒》、第 10、第 11、第 15</td><td>两首钢琴协奏曲；两首大提琴协奏曲；两首小提琴协奏曲</td><td>15 首弦乐四重奏（第 8 最著名）；钢琴五重奏；大提琴奏鸣曲</td><td>《24 首前奏曲与赋格》Op.87；两首钢琴奏鸣曲</td><td>歌剧《姆钦斯克县的麦克白夫人》《鼻子》；清唱剧《森林之歌》</td><td>《爵士组曲第 2 号》（圆舞曲）；《节庆序曲》；大量电影配乐</td></tr>
+</tbody></table></div>
+  <div class="note"><b>怎么用这张表：</b>想听某类体裁，竖着读一列；想系统听某个人，横着读一行。例：把「协奏曲」一列从上到下听一遍，就是一部浓缩的协奏曲史；「交响诗 / 组曲」一列基本只从李斯特开始有内容，因为那是 1848 年前后才被发明的体裁。</div>
+</section>
+
+<section id="s3">
+  <h2><span class="no">SECTION 03</span>知名作曲家年表</h2>
+  <p class="lead">横条 = 生卒跨度，颜色 = 时期。一眼能看出<b>巴赫与亨德尔同年生、莫扎特只活到贝多芬 21 岁、巴托克与斯特拉文斯基几乎同寿</b>这类关系。</p>
+  <div class="scroll"><svg viewBox="0 0 1240 900" class="chart" role="img" aria-label="作曲家生命线年表">
+<rect x="0" y="0" width="1240" height="900" fill="#faf7f1"/>
+<line x1="295.2" y1="30" x2="295.2" y2="876" stroke="#ddd3c4" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="295.2" y="22" text-anchor="middle" font-size="12" fill="#7c7168">1600</text>
+<line x1="520.8" y1="30" x2="520.8" y2="876" stroke="#ddd3c4" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="520.8" y="22" text-anchor="middle" font-size="12" fill="#7c7168">1700</text>
+<line x1="746.4" y1="30" x2="746.4" y2="876" stroke="#ddd3c4" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="746.4" y="22" text-anchor="middle" font-size="12" fill="#7c7168">1800</text>
+<line x1="972.0" y1="30" x2="972.0" y2="876" stroke="#ddd3c4" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="972.0" y="22" text-anchor="middle" font-size="12" fill="#7c7168">1900</text>
+<text x="192" y="55.0" text-anchor="end" font-size="11.5" fill="#211d18">蒙特威尔第</text>
+<rect x="220.8" y="46.0" width="171.4" height="11" rx="3" fill="#a8763f" opacity=".88"><title>蒙特威尔第 1567–1643 · 巴洛克 · 意大利</title></rect>
+<text x="398.2" y="55.5" font-size="9.5" fill="#7c7168">1567–1643</text>
+<text x="192" y="77.5" text-anchor="end" font-size="11.5" fill="#211d18">维瓦尔第</text>
+<rect x="471.2" y="68.5" width="142.1" height="11" rx="3" fill="#a8763f" opacity=".88"><title>维瓦尔第 1678–1741 · 巴洛克 · 意大利</title></rect>
+<text x="619.3" y="78.0" font-size="9.5" fill="#7c7168">1678–1741</text>
+<text x="192" y="100.0" text-anchor="end" font-size="11.5" fill="#211d18">J.S. 巴赫</text>
+<rect x="487.0" y="91.0" width="146.6" height="11" rx="3" fill="#a8763f" opacity=".88"><title>J.S. 巴赫 1685–1750 · 巴洛克 · 德意志</title></rect>
+<text x="639.6" y="100.5" font-size="9.5" fill="#7c7168">1685–1750</text>
+<text x="192" y="122.5" text-anchor="end" font-size="11.5" fill="#211d18">亨德尔</text>
+<rect x="487.0" y="113.5" width="166.9" height="11" rx="3" fill="#a8763f" opacity=".88"><title>亨德尔 1685–1759 · 巴洛克 · 德裔英国</title></rect>
+<text x="659.9" y="123.0" font-size="9.5" fill="#7c7168">1685–1759</text>
+<text x="192" y="145.0" text-anchor="end" font-size="11.5" fill="#211d18">格鲁克</text>
+<rect x="552.4" y="136.0" width="164.7" height="11" rx="3" fill="#8a4b2a" opacity=".88"><title>格鲁克 1714–1787 · 古典主义 · 德意志</title></rect>
+<text x="723.1" y="145.5" font-size="9.5" fill="#7c7168">1714–1787</text>
+<text x="192" y="167.5" text-anchor="end" font-size="11.5" fill="#211d18">海顿</text>
+<rect x="593.0" y="158.5" width="173.7" height="11" rx="3" fill="#8a4b2a" opacity=".88"><title>海顿 1732–1809 · 古典主义 · 奥地利</title></rect>
+<text x="772.7" y="168.0" font-size="9.5" fill="#7c7168">1732–1809</text>
+<text x="192" y="190.0" text-anchor="end" font-size="11.5" fill="#211d18">莫扎特</text>
+<rect x="647.1" y="181.0" width="79.0" height="11" rx="3" fill="#8a4b2a" opacity=".88"><title>莫扎特 1756–1791 · 古典主义 · 奥地利</title></rect>
+<text x="732.1" y="190.5" font-size="9.5" fill="#7c7168">1756–1791</text>
+<text x="192" y="212.5" text-anchor="end" font-size="11.5" fill="#211d18">贝多芬</text>
+<rect x="678.7" y="203.5" width="128.6" height="11" rx="3" fill="#8a4b2a" opacity=".88"><title>贝多芬 1770–1827 · 古典主义 · 德意志</title></rect>
+<text x="813.3" y="213.0" font-size="9.5" fill="#7c7168">1770–1827</text>
+<text x="192" y="235.0" text-anchor="end" font-size="11.5" fill="#211d18">舒伯特</text>
+<rect x="739.6" y="226.0" width="69.9" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>舒伯特 1797–1828 · 浪漫主义 · 奥地利</title></rect>
+<text x="815.6" y="235.5" font-size="9.5" fill="#7c7168">1797–1828</text>
+<text x="192" y="257.5" text-anchor="end" font-size="11.5" fill="#211d18">柏辽兹</text>
+<rect x="753.2" y="248.5" width="148.9" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>柏辽兹 1803–1869 · 浪漫主义 · 法国</title></rect>
+<text x="908.0" y="258.0" font-size="9.5" fill="#7c7168">1803–1869</text>
+<text x="192" y="280.0" text-anchor="end" font-size="11.5" fill="#211d18">门德尔松</text>
+<rect x="766.7" y="271.0" width="85.7" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>门德尔松 1809–1847 · 浪漫主义 · 德意志</title></rect>
+<text x="858.4" y="280.5" font-size="9.5" fill="#7c7168">1809–1847</text>
+<text x="192" y="302.5" text-anchor="end" font-size="11.5" fill="#211d18">肖邦</text>
+<rect x="769.0" y="293.5" width="88.0" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>肖邦 1810–1849 · 浪漫主义 · 波兰／法国</title></rect>
+<text x="862.9" y="303.0" font-size="9.5" fill="#7c7168">1810–1849</text>
+<text x="192" y="325.0" text-anchor="end" font-size="11.5" fill="#211d18">舒曼</text>
+<rect x="769.0" y="316.0" width="103.8" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>舒曼 1810–1856 · 浪漫主义 · 德意志</title></rect>
+<text x="878.7" y="325.5" font-size="9.5" fill="#7c7168">1810–1856</text>
+<text x="192" y="347.5" text-anchor="end" font-size="11.5" fill="#211d18">李斯特</text>
+<rect x="771.2" y="338.5" width="169.2" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>李斯特 1811–1886 · 浪漫主义 · 匈牙利</title></rect>
+<text x="946.4" y="348.0" font-size="9.5" fill="#7c7168">1811–1886</text>
+<text x="192" y="370.0" text-anchor="end" font-size="11.5" fill="#211d18">瓦格纳</text>
+<rect x="775.7" y="361.0" width="157.9" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>瓦格纳 1813–1883 · 浪漫主义 · 德意志</title></rect>
+<text x="939.6" y="370.5" font-size="9.5" fill="#7c7168">1813–1883</text>
+<text x="192" y="392.5" text-anchor="end" font-size="11.5" fill="#211d18">威尔第</text>
+<rect x="775.7" y="383.5" width="198.5" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>威尔第 1813–1901 · 浪漫主义 · 意大利</title></rect>
+<text x="980.2" y="393.0" font-size="9.5" fill="#7c7168">1813–1901</text>
+<text x="192" y="415.0" text-anchor="end" font-size="11.5" fill="#211d18">布鲁克纳</text>
+<rect x="800.5" y="406.0" width="162.4" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>布鲁克纳 1824–1896 · 浪漫主义 · 奥地利</title></rect>
+<text x="969.0" y="415.5" font-size="9.5" fill="#7c7168">1824–1896</text>
+<text x="192" y="437.5" text-anchor="end" font-size="11.5" fill="#211d18">斯美塔那</text>
+<rect x="800.5" y="428.5" width="135.3" height="11" rx="3" fill="#3f6a63" opacity=".88"><title>斯美塔那 1824–1884 · 民族乐派 · 捷克</title></rect>
+<text x="941.9" y="438.0" font-size="9.5" fill="#7c7168">1824–1884</text>
+<text x="192" y="460.0" text-anchor="end" font-size="11.5" fill="#211d18">勃拉姆斯</text>
+<rect x="820.8" y="451.0" width="144.4" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>勃拉姆斯 1833–1897 · 浪漫主义 · 德意志</title></rect>
+<text x="971.2" y="460.5" font-size="9.5" fill="#7c7168">1833–1897</text>
+<text x="192" y="482.5" text-anchor="end" font-size="11.5" fill="#211d18">圣桑</text>
+<rect x="825.3" y="473.5" width="194.0" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>圣桑 1835–1921 · 浪漫主义 · 法国</title></rect>
+<text x="1025.3" y="483.0" font-size="9.5" fill="#7c7168">1835–1921</text>
+<text x="192" y="505.0" text-anchor="end" font-size="11.5" fill="#211d18">比才</text>
+<rect x="832.1" y="496.0" width="83.5" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>比才 1838–1875 · 浪漫主义 · 法国</title></rect>
+<text x="921.6" y="505.5" font-size="9.5" fill="#7c7168">1838–1875</text>
+<text x="192" y="527.5" text-anchor="end" font-size="11.5" fill="#211d18">穆索尔斯基</text>
+<rect x="834.4" y="518.5" width="94.7" height="11" rx="3" fill="#3f6a63" opacity=".88"><title>穆索尔斯基 1839–1881 · 民族乐派 · 俄国</title></rect>
+<text x="935.1" y="528.0" font-size="9.5" fill="#7c7168">1839–1881</text>
+<text x="192" y="550.0" text-anchor="end" font-size="11.5" fill="#211d18">柴可夫斯基</text>
+<rect x="836.6" y="541.0" width="119.6" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>柴可夫斯基 1840–1893 · 浪漫主义 · 俄国</title></rect>
+<text x="962.2" y="550.5" font-size="9.5" fill="#7c7168">1840–1893</text>
+<text x="192" y="572.5" text-anchor="end" font-size="11.5" fill="#211d18">德沃夏克</text>
+<rect x="838.9" y="563.5" width="142.1" height="11" rx="3" fill="#3f6a63" opacity=".88"><title>德沃夏克 1841–1904 · 民族乐派 · 捷克</title></rect>
+<text x="987.0" y="573.0" font-size="9.5" fill="#7c7168">1841–1904</text>
+<text x="192" y="595.0" text-anchor="end" font-size="11.5" fill="#211d18">格里格</text>
+<rect x="843.4" y="586.0" width="144.4" height="11" rx="3" fill="#3f6a63" opacity=".88"><title>格里格 1843–1907 · 民族乐派 · 挪威</title></rect>
+<text x="993.8" y="595.5" font-size="9.5" fill="#7c7168">1843–1907</text>
+<text x="192" y="617.5" text-anchor="end" font-size="11.5" fill="#211d18">里姆斯基-科萨科夫</text>
+<rect x="845.7" y="608.5" width="144.4" height="11" rx="3" fill="#3f6a63" opacity=".88"><title>里姆斯基-科萨科夫 1844–1908 · 民族乐派 · 俄国</title></rect>
+<text x="996.0" y="618.0" font-size="9.5" fill="#7c7168">1844–1908</text>
+<text x="192" y="640.0" text-anchor="end" font-size="11.5" fill="#211d18">马勒</text>
+<rect x="881.7" y="631.0" width="115.0" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>马勒 1860–1911 · 浪漫主义 · 奥地利</title></rect>
+<text x="1002.8" y="640.5" font-size="9.5" fill="#7c7168">1860–1911</text>
+<text x="192" y="662.5" text-anchor="end" font-size="11.5" fill="#211d18">德彪西</text>
+<rect x="886.3" y="653.5" width="126.3" height="11" rx="3" fill="#4a5f8a" opacity=".88"><title>德彪西 1862–1918 · 印象派 · 20 世纪 · 法国</title></rect>
+<text x="1018.6" y="663.0" font-size="9.5" fill="#7c7168">1862–1918</text>
+<text x="192" y="685.0" text-anchor="end" font-size="11.5" fill="#211d18">理查·施特劳斯</text>
+<rect x="890.8" y="676.0" width="191.7" height="11" rx="3" fill="#a34b3f" opacity=".88"><title>理查·施特劳斯 1864–1949 · 浪漫主义 · 德意志</title></rect>
+<text x="1088.5" y="685.5" font-size="9.5" fill="#7c7168">1864–1949</text>
+<text x="192" y="707.5" text-anchor="end" font-size="11.5" fill="#211d18">西贝柳斯</text>
+<rect x="893.0" y="698.5" width="207.5" height="11" rx="3" fill="#3f6a63" opacity=".88"><title>西贝柳斯 1865–1957 · 民族乐派 · 芬兰</title></rect>
+<text x="1106.6" y="708.0" font-size="9.5" fill="#7c7168">1865–1957</text>
+<text x="192" y="730.0" text-anchor="end" font-size="11.5" fill="#211d18">勋伯格</text>
+<rect x="913.3" y="721.0" width="173.7" height="11" rx="3" fill="#4a5f8a" opacity=".88"><title>勋伯格 1874–1951 · 印象派 · 20 世纪 · 奥地利</title></rect>
+<text x="1093.0" y="730.5" font-size="9.5" fill="#7c7168">1874–1951</text>
+<text x="192" y="752.5" text-anchor="end" font-size="11.5" fill="#211d18">拉威尔</text>
+<rect x="915.6" y="743.5" width="139.9" height="11" rx="3" fill="#4a5f8a" opacity=".88"><title>拉威尔 1875–1937 · 印象派 · 20 世纪 · 法国</title></rect>
+<text x="1061.4" y="753.0" font-size="9.5" fill="#7c7168">1875–1937</text>
+<text x="192" y="775.0" text-anchor="end" font-size="11.5" fill="#211d18">巴托克</text>
+<rect x="929.1" y="766.0" width="144.4" height="11" rx="3" fill="#4a5f8a" opacity=".88"><title>巴托克 1881–1945 · 印象派 · 20 世纪 · 匈牙利</title></rect>
+<text x="1079.5" y="775.5" font-size="9.5" fill="#7c7168">1881–1945</text>
+<text x="192" y="797.5" text-anchor="end" font-size="11.5" fill="#211d18">斯特拉文斯基</text>
+<rect x="931.4" y="788.5" width="200.8" height="11" rx="3" fill="#4a5f8a" opacity=".88"><title>斯特拉文斯基 1882–1971 · 印象派 · 20 世纪 · 俄国／美国</title></rect>
+<text x="1138.1" y="798.0" font-size="9.5" fill="#7c7168">1882–1971</text>
+<text x="192" y="820.0" text-anchor="end" font-size="11.5" fill="#211d18">普罗科菲耶夫</text>
+<rect x="951.7" y="811.0" width="139.9" height="11" rx="3" fill="#4a5f8a" opacity=".88"><title>普罗科菲耶夫 1891–1953 · 印象派 · 20 世纪 · 俄国／苏联</title></rect>
+<text x="1097.5" y="820.5" font-size="9.5" fill="#7c7168">1891–1953</text>
+<text x="192" y="842.5" text-anchor="end" font-size="11.5" fill="#211d18">肖斯塔科维奇</text>
+<rect x="985.5" y="833.5" width="155.7" height="11" rx="3" fill="#4a5f8a" opacity=".88"><title>肖斯塔科维奇 1906–1975 · 印象派 · 20 世纪 · 苏联</title></rect>
+<text x="1147.2" y="843.0" font-size="9.5" fill="#7c7168">1906–1975</text>
+<text x="192" y="894" text-anchor="end" font-size="10.5" fill="#7c7168">横条 = 生卒跨度　颜色 = 时期</text>
+</svg></div>
+  <h3>3.1 年表明细（含同期坐标）</h3>
+  <div class="scroll"><table id="tlTable" class="grid">
+<thead><tr>
+<th>作曲家</th>
+<th>生卒</th>
+<th>地区</th>
+<th>时期</th>
+<th>同期坐标 / 一句话定位</th>
+</tr></thead><tbody>
+<tr data-filter="1" data-era="巴洛克"><td>蒙特威尔第</td><td>1567–1643</td><td>意大利</td><td>巴洛克</td><td>1600 年前后歌剧在佛罗伦萨诞生；他是从文艺复兴跨进巴洛克的那道门</td></tr>
+<tr data-filter="1" data-era="巴洛克"><td>维瓦尔第</td><td>1678–1741</td><td>意大利</td><td>巴洛克</td><td>巴赫把他的协奏曲改编成羽管键琴曲，是巴洛克协奏曲的「标准件」</td></tr>
+<tr data-filter="1" data-era="巴洛克"><td>J.S. 巴赫</td><td>1685–1750</td><td>德意志</td><td>巴洛克</td><td>与亨德尔同年生、从未见面；1750 年他的去世被当作巴洛克的终点</td></tr>
+<tr data-filter="1" data-era="巴洛克"><td>亨德尔</td><td>1685–1759</td><td>德裔英国</td><td>巴洛克</td><td>与巴赫同年生，一生从未谋面；把清唱剧做成英语公众音乐</td></tr>
+<tr data-filter="1" data-era="古典"><td>格鲁克</td><td>1714–1787</td><td>德意志</td><td>古典主义</td><td>1770s 巴黎「格鲁克派 vs 皮钦尼派」之争，决定歌剧往「好听」还是「有戏」走</td></tr>
+<tr data-filter="1" data-era="古典"><td>海顿</td><td>1732–1809</td><td>奥地利</td><td>古典主义</td><td>艾斯特哈齐宫廷乐长近 30 年；1791 年伦敦之行的收入超过宫廷 20 年总和</td></tr>
+<tr data-filter="1" data-era="古典"><td>莫扎特</td><td>1756–1791</td><td>奥地利</td><td>古典主义</td><td>1781 年脱离萨尔茨堡大主教，成为第一个不靠宫廷吃饭的自由作曲家；35 岁去世</td></tr>
+<tr data-filter="1" data-era="古典"><td>贝多芬</td><td>1770–1827</td><td>德意志</td><td>古典主义</td><td>1792 年赴维也纳名义从海顿学；1802 年海利根施塔特遗书；几乎全聋后写出第九</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>舒伯特</td><td>1797–1828</td><td>奥地利</td><td>浪漫主义</td><td>1827 年为贝多芬葬礼执炬，次年去世，年仅 31 岁；古典与浪漫之间最短的一座桥</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>柏辽兹</td><td>1803–1869</td><td>法国</td><td>浪漫主义</td><td>不会弹钢琴、靠吉他学和声；1830 年罗马大奖；《幻想交响曲》用「固定乐思」串起全曲</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>门德尔松</td><td>1809–1847</td><td>德意志</td><td>浪漫主义</td><td>1829 年指挥《马太受难曲》，把巴赫从近 80 年的遗忘里「复活」；创办莱比锡音乐学院</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>肖邦</td><td>1810–1849</td><td>波兰／法国</td><td>浪漫主义</td><td>几乎只为钢琴写作；与乔治·桑 1838–1847；巴黎收费最高的钢琴教师之一</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>舒曼</td><td>1810–1856</td><td>德意志</td><td>浪漫主义</td><td>1853 年撰《新的道路》推举 20 岁的勃拉姆斯；1854 年投莱茵河获救，卒于疗养院</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>李斯特</td><td>1811–1886</td><td>匈牙利</td><td>浪漫主义</td><td>帕格尼尼启发下把钢琴技术推到极限；1840s「李斯特狂热」；女儿柯西玛先嫁冯·比洛、后嫁瓦格纳</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>瓦格纳</td><td>1813–1883</td><td>德意志</td><td>浪漫主义</td><td>1849 年参与德累斯顿起义后流亡；拜罗伊特节日剧院 1876 落成；与勃拉姆斯阵营长期对立</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>威尔第</td><td>1813–1901</td><td>意大利</td><td>浪漫主义</td><td>与瓦格纳同年生，两人代表 19 世纪歌剧的两条路；晚年《奥赛罗》《法尔斯塔夫》越写越精</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>布鲁克纳</td><td>1824–1896</td><td>奥地利</td><td>浪漫主义</td><td>与斯美塔那同年生；上奥地利乡村教师、虔诚天主教徒；常被马勒、勋伯格推崇</td></tr>
+<tr data-filter="1" data-era="民族"><td>斯美塔那</td><td>1824–1884</td><td>捷克</td><td>民族乐派</td><td>与布鲁克纳同年生；1874 年全聋之后仍写出《我的祖国》</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>勃拉姆斯</td><td>1833–1897</td><td>德意志</td><td>浪漫主义</td><td>舒曼 1853 年撰文推举；与克拉拉四十年克制关系、终身未婚；与瓦格纳阵营对立</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>圣桑</td><td>1835–1921</td><td>法国</td><td>浪漫主义</td><td>神童、管风琴家、多面手；活到 86 岁，横跨浪漫主义到 20 世纪</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>比才</td><td>1838–1875</td><td>法国</td><td>浪漫主义</td><td>《卡门》首演三个月后去世，年 36；生前没来得及看见它成为最卖座的歌剧</td></tr>
+<tr data-filter="1" data-era="民族"><td>穆索尔斯基</td><td>1839–1881</td><td>俄国</td><td>民族乐派</td><td>与柴可夫斯基的学院派路线，构成 19 世纪俄国音乐的两条线</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>柴可夫斯基</td><td>1840–1893</td><td>俄国</td><td>浪漫主义</td><td>靠梅克夫人年金生活 13 年，通信 1200 余封却从未正式见面；与「五人团」若即若离</td></tr>
+<tr data-filter="1" data-era="民族"><td>德沃夏克</td><td>1841–1904</td><td>捷克</td><td>民族乐派</td><td>勃拉姆斯提携并推荐给出版商西姆罗克；1892–95 任纽约国家音乐学院院长</td></tr>
+<tr data-filter="1" data-era="民族"><td>格里格</td><td>1843–1907</td><td>挪威</td><td>民族乐派</td><td>挪威民族乐派代表、小品大师；被李斯特与勃拉姆斯赏识</td></tr>
+<tr data-filter="1" data-era="民族"><td>里姆斯基-科萨科夫</td><td>1844–1908</td><td>俄国</td><td>民族乐派</td><td>「五人团」里唯一当上音乐学院教授的人；教出斯特拉文斯基、普罗科菲耶夫</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>马勒</td><td>1860–1911</td><td>奥地利</td><td>浪漫主义</td><td>以指挥为业（维也纳宫廷歌剧院总监），只在夏天作曲；死后冷落，1960s 被重新发掘</td></tr>
+<tr data-filter="1" data-era="现代"><td>德彪西</td><td>1862–1918</td><td>法国</td><td>印象派 · 20 世纪</td><td>与拉威尔并称印象派双璧但无师承；受穆索尔斯基、瓦格纳影响又反叛</td></tr>
+<tr data-filter="1" data-era="浪漫"><td>理查·施特劳斯</td><td>1864–1949</td><td>德意志</td><td>浪漫主义</td><td>把李斯特的交响诗与瓦格纳的配器推到极限；活过帝国、纳粹与战后三个时代</td></tr>
+<tr data-filter="1" data-era="民族"><td>西贝柳斯</td><td>1865–1957</td><td>芬兰</td><td>民族乐派</td><td>1907 年与马勒在赫尔辛基谈「交响曲的本质」；1926 年后封笔近 30 年</td></tr>
+<tr data-filter="1" data-era="现代"><td>勋伯格</td><td>1874–1951</td><td>奥地利</td><td>印象派 · 20 世纪</td><td>几乎自学成才；纳粹上台后赴美，在 UCLA 任教；与斯特拉文斯基阵营对立</td></tr>
+<tr data-filter="1" data-era="现代"><td>拉威尔</td><td>1875–1937</td><td>法国</td><td>印象派 · 20 世纪</td><td>福雷的学生；瑞士钟表匠式的精密配器；与德彪西常被并列，但并无师承</td></tr>
+<tr data-filter="1" data-era="现代"><td>巴托克</td><td>1881–1945</td><td>匈牙利</td><td>印象派 · 20 世纪</td><td>1940 年移居美国，1945 年卒于纽约；临终前《第三钢琴协奏曲》差十几小节完成</td></tr>
+<tr data-filter="1" data-era="现代"><td>斯特拉文斯基</td><td>1882–1971</td><td>俄国／美国</td><td>印象派 · 20 世纪</td><td>里姆斯基-科萨科夫的学生；受佳吉列夫俄罗斯芭蕾舞团委托成名；与勋伯格阵营对立</td></tr>
+<tr data-filter="1" data-era="现代"><td>普罗科菲耶夫</td><td>1891–1953</td><td>俄国／苏联</td><td>印象派 · 20 世纪</td><td>里姆斯基-科萨科夫晚年的学生；1918 流亡、1936 归国；1948 遭「形式主义」批判</td></tr>
+<tr data-filter="1" data-era="现代"><td>肖斯塔科维奇</td><td>1906–1975</td><td>苏联</td><td>印象派 · 20 世纪</td><td>1936 年因歌剧遭《真理报》点名批判，此后在审查与自保之间写作</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2><span class="no">SECTION 04</span>关系图</h2>
+  <p class="lead">五列按时间从左到右，连线方向天然是「先 → 后」。<b>点任一节点可高亮它的全部关系</b>，再点空白处取消。实线多为确定事实，虚线多为影响、对立或跨时代关联。</p>
+  <div class="scroll"><svg id="relSvg" viewBox="0 0 1240 760" class="chart" role="img" aria-label="作曲家关系网络图">
+<rect x="0" y="0" width="1240" height="760" fill="#faf7f1"/>
+<rect x="17" y="34" width="176" height="672" rx="10" fill="#f3eee4" opacity=".55"/>
+<text x="105" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#8a4b2a" letter-spacing="1">巴洛克</text>
+<rect x="257" y="34" width="176" height="672" rx="10" fill="#f3eee4" opacity=".55"/>
+<text x="345" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#8a4b2a" letter-spacing="1">古典主义</text>
+<rect x="497" y="34" width="176" height="672" rx="10" fill="#f3eee4" opacity=".55"/>
+<text x="585" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#8a4b2a" letter-spacing="1">浪漫主义 · 早期</text>
+<rect x="737" y="34" width="176" height="672" rx="10" fill="#f3eee4" opacity=".55"/>
+<text x="825" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#8a4b2a" letter-spacing="1">浪漫主义 · 中后期</text>
+<rect x="977" y="34" width="176" height="672" rx="10" fill="#f3eee4" opacity=".55"/>
+<text x="1065" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#8a4b2a" letter-spacing="1">印象派 · 20 世纪</text>
+<path d="M 189.0 122.0 C 105.0 122.0, 105.0 247.0, 21.0 247.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="vivaldi" data-b="bach" class="edge"><title>维瓦尔第 → J.S. 巴赫｜影响 / 推崇｜巴赫改编其协奏曲为羽管键琴曲</title></path>
+<path d="M 189.0 247.0 C 225.0 247.0, 225.0 122.0, 261.0 122.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="bach" data-b="haydn" class="edge"><title>J.S. 巴赫 → 海顿｜影响 / 推崇｜经 C.P.E. 巴赫的键盘奏鸣曲间接影响古典三杰</title></path>
+<path d="M 189.0 247.0 C 345.0 247.0, 345.0 170.0, 501.0 170.0" fill="none" stroke="#7a6a9b" stroke-width="1.5" opacity=".62" stroke-dasharray="1,5" data-a="bach" data-b="mendelssohn" class="edge"><title>J.S. 巴赫 → 门德尔松｜跨时代复兴｜1829 门德尔松指挥《马太受难曲》，巴赫复兴</title></path>
+<path d="M 429.0 122.0 C 345.0 122.0, 345.0 247.0, 261.0 247.0" fill="none" stroke="#4a7fb5" stroke-width="1.5" opacity=".62" data-a="haydn" data-b="mozart" class="edge"><title>海顿 → 莫扎特｜交游 / 合作｜平辈挚友；海顿称莫扎特为最伟大的作曲家</title></path>
+<path d="M 429.0 122.0 C 345.0 122.0, 345.0 372.0, 261.0 372.0" fill="none" stroke="#8a4b2a" stroke-width="1.5" opacity=".62" stroke-dasharray="6,3" data-a="haydn" data-b="beethoven" class="edge"><title>海顿 → 贝多芬｜师承 / 授课｜1792 贝多芬赴维也纳，名义从海顿学一年余</title></path>
+<path d="M 429.0 247.0 C 345.0 247.0, 345.0 372.0, 261.0 372.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="mozart" data-b="beethoven" class="edge"><title>莫扎特 → 贝多芬｜影响 / 推崇｜贝多芬以莫扎特为范本；赴维也纳求见一说无确证</title></path>
+<path d="M 429.0 532.0 C 345.0 532.0, 345.0 372.0, 261.0 372.0" fill="none" stroke="#8a4b2a" stroke-width="1.5" opacity=".62" stroke-dasharray="6,3" data-a="salieri" data-b="beethoven" class="edge"><title>萨列里（教师） → 贝多芬｜师承 / 授课｜萨列里是维也纳最有影响力的声乐教师</title></path>
+<path d="M 429.0 532.0 C 465.0 532.0, 465.0 87.0, 501.0 87.0" fill="none" stroke="#8a4b2a" stroke-width="1.5" opacity=".62" stroke-dasharray="6,3" data-a="salieri" data-b="schubert" class="edge"><title>萨列里（教师） → 舒伯特｜师承 / 授课｜「毒死莫扎特」是后世传说，实为名师</title></path>
+<path d="M 429.0 532.0 C 465.0 532.0, 465.0 502.0, 501.0 502.0" fill="none" stroke="#8a4b2a" stroke-width="1.5" opacity=".62" stroke-dasharray="6,3" data-a="salieri" data-b="liszt" class="edge"><title>萨列里（教师） → 李斯特｜师承 / 授课｜李斯特亦曾从其上课</title></path>
+<path d="M 429.0 372.0 C 345.0 372.0, 345.0 632.0, 261.0 632.0" fill="none" stroke="#8a4b2a" stroke-width="1.5" opacity=".62" stroke-dasharray="6,3" data-a="beethoven" data-b="czerny" class="edge"><title>贝多芬 → 车尔尼（钢琴家）｜师承 / 授课｜车尔尼是贝多芬的学生</title></path>
+<path d="M 429.0 632.0 C 465.0 632.0, 465.0 502.0, 501.0 502.0" fill="none" stroke="#8a4b2a" stroke-width="1.5" opacity=".62" stroke-dasharray="6,3" data-a="czerny" data-b="liszt" class="edge"><title>车尔尼（钢琴家） → 李斯特｜师承 / 授课｜车尔尼是李斯特的老师，技术传递的枢纽</title></path>
+<path d="M 429.0 372.0 C 465.0 372.0, 465.0 87.0, 501.0 87.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="beethoven" data-b="schubert" class="edge"><title>贝多芬 → 舒伯特｜影响 / 推崇｜舒伯特终身崇拜贝多芬，1827 为其葬礼执炬</title></path>
+<path d="M 669.0 170.0 C 585.0 170.0, 585.0 419.0, 501.0 419.0" fill="none" stroke="#4a7fb5" stroke-width="1.5" opacity=".62" data-a="mendelssohn" data-b="schumann" class="edge"><title>门德尔松 → 舒曼｜交游 / 合作｜莱比锡时期交游，共同创办音乐学院</title></path>
+<path d="M 669.0 419.0 C 585.0 419.0, 585.0 336.0, 501.0 336.0" fill="none" stroke="#b5852f" stroke-width="1.5" opacity=".62" stroke-dasharray="7,3" data-a="schumann" data-b="chopin" class="edge"><title>舒曼 → 肖邦｜提携 / 伯乐｜1831 撰文「脱帽吧，先生们，一位天才」</title></path>
+<path d="M 669.0 336.0 C 585.0 336.0, 585.0 502.0, 501.0 502.0" fill="none" stroke="#4a7fb5" stroke-width="1.5" opacity=".62" data-a="chopin" data-b="liszt" class="edge"><title>肖邦 → 李斯特｜交游 / 合作｜巴黎沙龙同圈，亦互相较劲</title></path>
+<path d="M 669.0 502.0 C 705.0 502.0, 705.0 82.0, 741.0 82.0" fill="none" stroke="#9b5b8e" stroke-width="1.5" opacity=".62" data-a="liszt" data-b="wagner" class="edge"><title>李斯特 → 瓦格纳｜亲属 / 姻亲｜提携瓦格纳；女儿柯西玛后嫁瓦格纳（姻亲）</title></path>
+<path d="M 669.0 419.0 C 705.0 419.0, 705.0 170.0, 741.0 170.0" fill="none" stroke="#b5852f" stroke-width="1.5" opacity=".62" stroke-dasharray="7,3" data-a="schumann" data-b="brahms" class="edge"><title>舒曼 → 勃拉姆斯｜提携 / 伯乐｜1853《新的道路》称 20 岁的勃拉姆斯为「新时代的弥赛亚」</title></path>
+<path d="M 669.0 419.0 C 585.0 419.0, 585.0 597.0, 501.0 597.0" fill="none" stroke="#9b5b8e" stroke-width="1.5" opacity=".62" data-a="schumann" data-b="clara" class="edge"><title>舒曼 → 克拉拉·舒曼｜亲属 / 姻亲｜夫妻；克拉拉是其钢琴作品的首演与推广者</title></path>
+<path d="M 669.0 597.0 C 705.0 597.0, 705.0 170.0, 741.0 170.0" fill="none" stroke="#4a7fb5" stroke-width="1.5" opacity=".62" data-a="clara" data-b="brahms" class="edge"><title>克拉拉·舒曼 → 勃拉姆斯｜交游 / 合作｜舒曼病后勃拉姆斯协助照顾家庭，此后四十年保持克制关系</title></path>
+<path d="M 909.0 82.0 C 825.0 82.0, 825.0 170.0, 741.0 170.0" fill="none" stroke="#b23b32" stroke-width="1.5" opacity=".62" stroke-dasharray="1,4" data-a="wagner" data-b="brahms" class="edge"><title>瓦格纳 → 勃拉姆斯｜对立 / 论战｜绝对音乐 vs 标题音乐；汉斯利克为勃拉姆斯旗手</title></path>
+<path d="M 909.0 82.0 C 825.0 82.0, 825.0 258.0, 741.0 258.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="wagner" data-b="bruckner" class="edge"><title>瓦格纳 → 布鲁克纳｜影响 / 推崇｜布鲁克纳把瓦格纳式音响搬进交响曲，公开题献第 7</title></path>
+<path d="M 909.0 82.0 C 825.0 82.0, 825.0 698.0, 741.0 698.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="wagner" data-b="mahler" class="edge"><title>瓦格纳 → 马勒｜影响 / 推崇｜主导动机与庞大编制影响马勒</title></path>
+<path d="M 909.0 170.0 C 825.0 170.0, 825.0 434.0, 741.0 434.0" fill="none" stroke="#b5852f" stroke-width="1.5" opacity=".62" stroke-dasharray="7,3" data-a="brahms" data-b="dvorak" class="edge"><title>勃拉姆斯 → 德沃夏克｜提携 / 伯乐｜评委会提携，并推荐给出版商西姆罗克</title></path>
+<path d="M 909.0 522.0 C 825.0 522.0, 825.0 610.0, 741.0 610.0" fill="none" stroke="#4a7fb5" stroke-width="1.5" opacity=".62" data-a="rimsky" data-b="musorgsky" class="edge"><title>里姆斯基-科萨科夫 → 穆索尔斯基｜交游 / 合作｜同属「五人团」；里姆斯基整理其遗作</title></path>
+<path d="M 909.0 522.0 C 945.0 522.0, 945.0 382.0, 981.0 382.0" fill="none" stroke="#8a4b2a" stroke-width="1.5" opacity=".62" stroke-dasharray="6,3" data-a="rimsky" data-b="stravinsky" class="edge"><title>里姆斯基-科萨科夫 → 斯特拉文斯基｜师承 / 授课｜里姆斯基是斯特拉文斯基的作曲与配器老师</title></path>
+<path d="M 909.0 610.0 C 945.0 610.0, 945.0 112.0, 981.0 112.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="musorgsky" data-b="debussy" class="edge"><title>穆索尔斯基 → 德彪西｜影响 / 推崇｜朗诵调与非功能和声影响《佩利亚斯》</title></path>
+<path d="M 909.0 82.0 C 945.0 82.0, 945.0 112.0, 981.0 112.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="wagner" data-b="debussy" class="edge"><title>瓦格纳 → 德彪西｜影响 / 推崇｜早年迷恋，后刻意反叛瓦格纳式宏大叙事</title></path>
+<path d="M 1149.0 112.0 C 1065.0 112.0, 1065.0 202.0, 981.0 202.0" fill="none" stroke="#4a7fb5" stroke-width="1.5" opacity=".62" data-a="debussy" data-b="ravel" class="edge"><title>德彪西 → 拉威尔｜交游 / 合作｜印象派双璧，互相影响但无师承</title></path>
+<path d="M 909.0 698.0 C 945.0 698.0, 945.0 292.0, 981.0 292.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="mahler" data-b="schoenberg" class="edge"><title>马勒 → 勋伯格｜影响 / 推崇｜马勒推崇勋伯格，勋伯格早期作品亦受其影响</title></path>
+<path d="M 1149.0 292.0 C 1065.0 292.0, 1065.0 382.0, 981.0 382.0" fill="none" stroke="#b23b32" stroke-width="1.5" opacity=".62" stroke-dasharray="1,4" data-a="schoenberg" data-b="stravinsky" class="edge"><title>勋伯格 → 斯特拉文斯基｜对立 / 论战｜1920s 新古典主义 vs 十二音，互相看不起</title></path>
+<path d="M 1149.0 202.0 C 1065.0 202.0, 1065.0 662.0, 981.0 662.0" fill="none" stroke="#4a7fb5" stroke-width="1.5" opacity=".62" data-a="ravel" data-b="boulanger" class="edge"><title>拉威尔 → 娜迪亚·布朗热（教师）｜交游 / 合作｜法国教学圈；布朗热把福雷—拉威尔一线延到美国</title></path>
+<path d="M 1149.0 472.0 C 1065.0 472.0, 1065.0 562.0, 981.0 562.0" fill="none" stroke="#3f6a63" stroke-width="1.5" opacity=".62" stroke-dasharray="2,4" data-a="bartok" data-b="shostakovich" class="edge"><title>巴托克 → 肖斯塔科维奇｜影响 / 推崇｜20 世纪民族素材与节奏语言的平行影响（非直接师承）</title></path>
+<g data-node="vivaldi" class="node" style="cursor:pointer">
+<rect x="21" y="110" width="168" height="26" rx="6" fill="#a8763f" stroke="#a8763f" stroke-width="1.2"/>
+<text x="105" y="127" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">维瓦尔第</text>
+</g>
+<g data-node="bach" class="node" style="cursor:pointer">
+<rect x="21" y="235" width="168" height="26" rx="6" fill="#a8763f" stroke="#a8763f" stroke-width="1.2"/>
+<text x="105" y="252" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">J.S. 巴赫</text>
+</g>
+<g data-node="handel" class="node" style="cursor:pointer">
+<rect x="21" y="360" width="168" height="26" rx="6" fill="#a8763f" stroke="#a8763f" stroke-width="1.2"/>
+<text x="105" y="377" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">亨德尔</text>
+</g>
+<g data-node="haydn" class="node" style="cursor:pointer">
+<rect x="261" y="110" width="168" height="26" rx="6" fill="#8a4b2a" stroke="#8a4b2a" stroke-width="1.2"/>
+<text x="345" y="127" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">海顿</text>
+</g>
+<g data-node="mozart" class="node" style="cursor:pointer">
+<rect x="261" y="235" width="168" height="26" rx="6" fill="#8a4b2a" stroke="#8a4b2a" stroke-width="1.2"/>
+<text x="345" y="252" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">莫扎特</text>
+</g>
+<g data-node="beethoven" class="node" style="cursor:pointer">
+<rect x="261" y="360" width="168" height="26" rx="6" fill="#8a4b2a" stroke="#8a4b2a" stroke-width="1.2"/>
+<text x="345" y="377" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">贝多芬</text>
+</g>
+<g data-node="salieri" class="node" style="cursor:pointer">
+<rect x="261" y="520" width="168" height="26" rx="6" fill="#fffdf8" stroke="#b9ab97" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="345" y="537" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4a423a">萨列里（教师）</text>
+</g>
+<g data-node="czerny" class="node" style="cursor:pointer">
+<rect x="261" y="620" width="168" height="26" rx="6" fill="#fffdf8" stroke="#b9ab97" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="345" y="637" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4a423a">车尔尼（钢琴家）</text>
+</g>
+<g data-node="schubert" class="node" style="cursor:pointer">
+<rect x="501" y="75" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="585" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">舒伯特</text>
+</g>
+<g data-node="mendelssohn" class="node" style="cursor:pointer">
+<rect x="501" y="158" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="585" y="175" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">门德尔松</text>
+</g>
+<g data-node="berlioz" class="node" style="cursor:pointer">
+<rect x="501" y="241" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="585" y="258" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">柏辽兹</text>
+</g>
+<g data-node="chopin" class="node" style="cursor:pointer">
+<rect x="501" y="324" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="585" y="341" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">肖邦</text>
+</g>
+<g data-node="schumann" class="node" style="cursor:pointer">
+<rect x="501" y="407" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="585" y="424" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">舒曼</text>
+</g>
+<g data-node="liszt" class="node" style="cursor:pointer">
+<rect x="501" y="490" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="585" y="507" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">李斯特</text>
+</g>
+<g data-node="clara" class="node" style="cursor:pointer">
+<rect x="501" y="585" width="168" height="26" rx="6" fill="#fffdf8" stroke="#b9ab97" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="585" y="602" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4a423a">克拉拉·舒曼</text>
+</g>
+<g data-node="wagner" class="node" style="cursor:pointer">
+<rect x="741" y="70" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="825" y="87" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">瓦格纳</text>
+</g>
+<g data-node="brahms" class="node" style="cursor:pointer">
+<rect x="741" y="158" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="825" y="175" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">勃拉姆斯</text>
+</g>
+<g data-node="bruckner" class="node" style="cursor:pointer">
+<rect x="741" y="246" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="825" y="263" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">布鲁克纳</text>
+</g>
+<g data-node="tchaikovsky" class="node" style="cursor:pointer">
+<rect x="741" y="334" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="825" y="351" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">柴可夫斯基</text>
+</g>
+<g data-node="dvorak" class="node" style="cursor:pointer">
+<rect x="741" y="422" width="168" height="26" rx="6" fill="#3f6a63" stroke="#3f6a63" stroke-width="1.2"/>
+<text x="825" y="439" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">德沃夏克</text>
+</g>
+<g data-node="rimsky" class="node" style="cursor:pointer">
+<rect x="741" y="510" width="168" height="26" rx="6" fill="#3f6a63" stroke="#3f6a63" stroke-width="1.2"/>
+<text x="825" y="527" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">里姆斯基-科萨科夫</text>
+</g>
+<g data-node="musorgsky" class="node" style="cursor:pointer">
+<rect x="741" y="598" width="168" height="26" rx="6" fill="#3f6a63" stroke="#3f6a63" stroke-width="1.2"/>
+<text x="825" y="615" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">穆索尔斯基</text>
+</g>
+<g data-node="mahler" class="node" style="cursor:pointer">
+<rect x="741" y="686" width="168" height="26" rx="6" fill="#a34b3f" stroke="#a34b3f" stroke-width="1.2"/>
+<text x="825" y="703" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">马勒</text>
+</g>
+<g data-node="debussy" class="node" style="cursor:pointer">
+<rect x="981" y="100" width="168" height="26" rx="6" fill="#4a5f8a" stroke="#4a5f8a" stroke-width="1.2"/>
+<text x="1065" y="117" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">德彪西</text>
+</g>
+<g data-node="ravel" class="node" style="cursor:pointer">
+<rect x="981" y="190" width="168" height="26" rx="6" fill="#4a5f8a" stroke="#4a5f8a" stroke-width="1.2"/>
+<text x="1065" y="207" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">拉威尔</text>
+</g>
+<g data-node="schoenberg" class="node" style="cursor:pointer">
+<rect x="981" y="280" width="168" height="26" rx="6" fill="#4a5f8a" stroke="#4a5f8a" stroke-width="1.2"/>
+<text x="1065" y="297" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">勋伯格</text>
+</g>
+<g data-node="stravinsky" class="node" style="cursor:pointer">
+<rect x="981" y="370" width="168" height="26" rx="6" fill="#4a5f8a" stroke="#4a5f8a" stroke-width="1.2"/>
+<text x="1065" y="387" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">斯特拉文斯基</text>
+</g>
+<g data-node="bartok" class="node" style="cursor:pointer">
+<rect x="981" y="460" width="168" height="26" rx="6" fill="#4a5f8a" stroke="#4a5f8a" stroke-width="1.2"/>
+<text x="1065" y="477" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">巴托克</text>
+</g>
+<g data-node="shostakovich" class="node" style="cursor:pointer">
+<rect x="981" y="550" width="168" height="26" rx="6" fill="#4a5f8a" stroke="#4a5f8a" stroke-width="1.2"/>
+<text x="1065" y="567" text-anchor="middle" font-size="11.5" font-weight="600" fill="#faf7f1">肖斯塔科维奇</text>
+</g>
+<g data-node="boulanger" class="node" style="cursor:pointer">
+<rect x="981" y="650" width="168" height="26" rx="6" fill="#fffdf8" stroke="#b9ab97" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="1065" y="667" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4a423a">娜迪亚·布朗热（教师）</text>
+</g>
+</svg></div>
+  <div class="legend"><span class="lg"><i style="background:#8a4b2a;opacity:.55"></i>teach</span><span class="lg"><i style="background:#3f6a63;opacity:.55"></i>infl</span><span class="lg"><i style="background:#4a7fb5;"></i>friend</span><span class="lg"><i style="background:#9b5b8e;"></i>family</span><span class="lg"><i style="background:#b5852f;opacity:.55"></i>praise</span><span class="lg"><i style="background:#b23b32;opacity:.55"></i>rival</span><span class="lg"><i style="background:#7a6a9b;opacity:.55"></i>revive</span><span class="lg" style="color:#7c7168">（虚线边框 = 教师 / 演奏家等非作曲家节点）</span></div>
+  <div class="note"><b>读图要点：</b>① 最粗的一束是「贝多芬 → 车尔尼 → 李斯特」与「萨列里 → 维也纳一整代人」两条教学链；② 红色虚线是两场定义时代的对立（瓦格纳 ↔ 勃拉姆斯、勋伯格 ↔ 斯特拉文斯基）；③ 紫色是亲属线（舒曼 ↔ 克拉拉、李斯特 → 瓦格纳的女婿关系）；④ 点状紫色是门德尔松 1829 年「复活」巴赫这条跨两百年的虚线。</div>
+  <h3>4.1 关系边清单（可复制、可核对）</h3>
+  <div class="scroll"><table id="relTable" class="grid">
+<thead><tr>
+<th>起点</th>
+<th>关系类型</th>
+<th>终点</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr data-filter="1"><td>维瓦尔第</td><td>影响 / 推崇</td><td>J.S. 巴赫</td><td>巴赫改编其协奏曲为羽管键琴曲</td></tr>
+<tr data-filter="1"><td>J.S. 巴赫</td><td>影响 / 推崇</td><td>海顿</td><td>经 C.P.E. 巴赫的键盘奏鸣曲间接影响古典三杰</td></tr>
+<tr data-filter="1"><td>J.S. 巴赫</td><td>跨时代复兴</td><td>门德尔松</td><td>1829 门德尔松指挥《马太受难曲》，巴赫复兴</td></tr>
+<tr data-filter="1"><td>海顿</td><td>交游 / 合作</td><td>莫扎特</td><td>平辈挚友；海顿称莫扎特为最伟大的作曲家</td></tr>
+<tr data-filter="1"><td>海顿</td><td>师承 / 授课</td><td>贝多芬</td><td>1792 贝多芬赴维也纳，名义从海顿学一年余</td></tr>
+<tr data-filter="1"><td>莫扎特</td><td>影响 / 推崇</td><td>贝多芬</td><td>贝多芬以莫扎特为范本；赴维也纳求见一说无确证</td></tr>
+<tr data-filter="1"><td>萨列里（教师）</td><td>师承 / 授课</td><td>贝多芬</td><td>萨列里是维也纳最有影响力的声乐教师</td></tr>
+<tr data-filter="1"><td>萨列里（教师）</td><td>师承 / 授课</td><td>舒伯特</td><td>「毒死莫扎特」是后世传说，实为名师</td></tr>
+<tr data-filter="1"><td>萨列里（教师）</td><td>师承 / 授课</td><td>李斯特</td><td>李斯特亦曾从其上课</td></tr>
+<tr data-filter="1"><td>贝多芬</td><td>师承 / 授课</td><td>车尔尼（钢琴家）</td><td>车尔尼是贝多芬的学生</td></tr>
+<tr data-filter="1"><td>车尔尼（钢琴家）</td><td>师承 / 授课</td><td>李斯特</td><td>车尔尼是李斯特的老师，技术传递的枢纽</td></tr>
+<tr data-filter="1"><td>贝多芬</td><td>影响 / 推崇</td><td>舒伯特</td><td>舒伯特终身崇拜贝多芬，1827 为其葬礼执炬</td></tr>
+<tr data-filter="1"><td>门德尔松</td><td>交游 / 合作</td><td>舒曼</td><td>莱比锡时期交游，共同创办音乐学院</td></tr>
+<tr data-filter="1"><td>舒曼</td><td>提携 / 伯乐</td><td>肖邦</td><td>1831 撰文「脱帽吧，先生们，一位天才」</td></tr>
+<tr data-filter="1"><td>肖邦</td><td>交游 / 合作</td><td>李斯特</td><td>巴黎沙龙同圈，亦互相较劲</td></tr>
+<tr data-filter="1"><td>李斯特</td><td>亲属 / 姻亲</td><td>瓦格纳</td><td>提携瓦格纳；女儿柯西玛后嫁瓦格纳（姻亲）</td></tr>
+<tr data-filter="1"><td>舒曼</td><td>提携 / 伯乐</td><td>勃拉姆斯</td><td>1853《新的道路》称 20 岁的勃拉姆斯为「新时代的弥赛亚」</td></tr>
+<tr data-filter="1"><td>舒曼</td><td>亲属 / 姻亲</td><td>克拉拉·舒曼</td><td>夫妻；克拉拉是其钢琴作品的首演与推广者</td></tr>
+<tr data-filter="1"><td>克拉拉·舒曼</td><td>交游 / 合作</td><td>勃拉姆斯</td><td>舒曼病后勃拉姆斯协助照顾家庭，此后四十年保持克制关系</td></tr>
+<tr data-filter="1"><td>瓦格纳</td><td>对立 / 论战</td><td>勃拉姆斯</td><td>绝对音乐 vs 标题音乐；汉斯利克为勃拉姆斯旗手</td></tr>
+<tr data-filter="1"><td>瓦格纳</td><td>影响 / 推崇</td><td>布鲁克纳</td><td>布鲁克纳把瓦格纳式音响搬进交响曲，公开题献第 7</td></tr>
+<tr data-filter="1"><td>瓦格纳</td><td>影响 / 推崇</td><td>马勒</td><td>主导动机与庞大编制影响马勒</td></tr>
+<tr data-filter="1"><td>勃拉姆斯</td><td>提携 / 伯乐</td><td>德沃夏克</td><td>评委会提携，并推荐给出版商西姆罗克</td></tr>
+<tr data-filter="1"><td>里姆斯基-科萨科夫</td><td>交游 / 合作</td><td>穆索尔斯基</td><td>同属「五人团」；里姆斯基整理其遗作</td></tr>
+<tr data-filter="1"><td>里姆斯基-科萨科夫</td><td>师承 / 授课</td><td>斯特拉文斯基</td><td>里姆斯基是斯特拉文斯基的作曲与配器老师</td></tr>
+<tr data-filter="1"><td>穆索尔斯基</td><td>影响 / 推崇</td><td>德彪西</td><td>朗诵调与非功能和声影响《佩利亚斯》</td></tr>
+<tr data-filter="1"><td>瓦格纳</td><td>影响 / 推崇</td><td>德彪西</td><td>早年迷恋，后刻意反叛瓦格纳式宏大叙事</td></tr>
+<tr data-filter="1"><td>德彪西</td><td>交游 / 合作</td><td>拉威尔</td><td>印象派双璧，互相影响但无师承</td></tr>
+<tr data-filter="1"><td>马勒</td><td>影响 / 推崇</td><td>勋伯格</td><td>马勒推崇勋伯格，勋伯格早期作品亦受其影响</td></tr>
+<tr data-filter="1"><td>勋伯格</td><td>对立 / 论战</td><td>斯特拉文斯基</td><td>1920s 新古典主义 vs 十二音，互相看不起</td></tr>
+<tr data-filter="1"><td>拉威尔</td><td>交游 / 合作</td><td>娜迪亚·布朗热（教师）</td><td>法国教学圈；布朗热把福雷—拉威尔一线延到美国</td></tr>
+<tr data-filter="1"><td>巴托克</td><td>影响 / 推崇</td><td>肖斯塔科维奇</td><td>20 世纪民族素材与节奏语言的平行影响（非直接师承）</td></tr>
+</tbody></table></div>
+  <div class="note"><b>口径提醒：</b>「莫扎特毒死案」「贝多芬与莫扎特正式授业」均无一手证据，本表按旧稿口径标为「影响」并注明存疑；柴可夫斯基与梅克夫人、勃拉姆斯与德沃夏克、福雷 → 娜迪亚·布朗热 → 美国作曲家群等「资助 / 教学外延」关系，图上因版面省略，已写在作曲家「同期坐标」里。</div>
+</section>
+</main>
+
+<footer>
+数据来源与口径沿用 <code>classical-music/index.html</code>《古典乐使用者手册》（体裁地图 / 命名法 / 六段断代 / 五条师承链 / 三场论战），生卒年、代表作与师承关系按该稿一致化处理。<br>
+本页为静态自包含文件，无外部依赖、不联网；可打印、可全选复制表格。可粘贴进飞书的纯表格版见同目录 <code>古典乐速查表.md</code>。　生成脚本 <code>build_tables.py</code>。
+</footer>
+
+<script>
+(function(){
+  const q=document.getElementById('q'); let era='all';
+  function apply(){
+    const s=(q.value||'').trim().toLowerCase();
+    document.querySelectorAll('tbody tr[data-filter]').forEach(tr=>{
+      const e=tr.dataset.era||'all';
+      const okE=(era==='all'||e===era);
+      const okS=(!s||tr.textContent.toLowerCase().indexOf(s)>=0);
+      tr.style.display=(okE&&okS)?'':'none';
+    });
+  }
+  q.addEventListener('input',apply);
+  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); era=b.dataset.era; apply();
+  }));
+  const svg=document.getElementById('relSvg');
+  const nodes=svg.querySelectorAll('[data-node]'), edges=svg.querySelectorAll('.edge');
+  nodes.forEach(g=>g.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    const id=g.dataset.node;
+    const on=!g.classList.contains('on');
+    nodes.forEach(n=>n.classList.remove('on'));
+    edges.forEach(e=>{e.classList.remove('on');e.classList.remove('dim');});
+    if(on){
+      g.classList.add('on');
+      edges.forEach(e=>{
+        const hit=(e.dataset.a===id||e.dataset.b===id);
+        e.classList.add(hit?'on':'dim');
+      });
+      nodes.forEach(n=>{
+        if(n===g)return;
+        const nid=n.dataset.node;
+        const hit=[...edges].some(e=>e.classList.contains('on')&&(e.dataset.a===nid||e.dataset.b===nid));
+        if(hit)n.classList.add('on'); else n.classList.add('dim');
+      });
+    }
+  }));
+  svg.addEventListener('click',()=>{
+    nodes.forEach(n=>n.classList.remove('on','dim'));
+    edges.forEach(e=>e.classList.remove('on','dim'));
+  });
+})();
+</script>
+</body></html>
