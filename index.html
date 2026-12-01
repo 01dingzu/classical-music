@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>古典乐速查表 · 分类 / 作品 / 年表 / 关系图</title>
+<link rel="icon" href="data:,">
 <style>
  :root{--paper:#faf7f1;--paper-2:#f3eee4;--ink:#211d18;--ink-2:#4a423a;--ink-3:#7c7168;
    --rule:#ddd3c4;--accent:#8a4b2a;--accent-2:#a8763f;--teal:#3f6a63;}
  *{box-sizing:border-box}
- html{scroll-behavior:smooth}
+ /* 不用平滑滚动：本页 1 万 px 高，嵌入式预览里长距离动画会被中断，看起来像「没刷出来」 */
+ html{scroll-behavior:auto}
  body{margin:0;background:var(--paper);color:var(--ink);
    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
    font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -38,8 +40,10 @@
  .scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:#fffdf8}
  table.grid{border-collapse:collapse;width:100%;font-size:12.6px;line-height:1.65}
  table.grid.wide{min-width:1420px;font-size:12.2px}
+ /* 不用 position:sticky：容器不产生纵向滚动，粘性表头在此版式里无效果，
+    却会让 Chromium 为整张长表建立合成层，嵌入式 webview 首帧常出现底部空白 */
  table.grid th{background:var(--paper-2);color:var(--ink-2);font-weight:600;text-align:left;
-   padding:9px 11px;border-bottom:1px solid var(--rule);white-space:nowrap;position:sticky;top:0;z-index:2}
+   padding:9px 11px;border-bottom:1px solid var(--rule);white-space:nowrap}
  table.grid td{padding:8px 11px;border-bottom:1px solid #eee7db;vertical-align:top;color:var(--ink-2)}
  table.grid td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
  table.grid tbody tr:hover{background:#f8f2e8}
@@ -616,6 +620,16 @@
 <script>
 (function(){
   const q=document.getElementById('q'); let era='all';
+  // 每次载入都从干净状态开始，避免浏览器恢复上次搜索词造成「刷新前后不一致」
+  q.value='';
+  // 本页约 1 万 px 高且含大 SVG：嵌入式预览首帧有时不绘制折叠线以下内容，主动触发一次布局重算
+  function nudge(){
+    void document.body.offsetHeight;
+    window.dispatchEvent(new Event('resize'));
+  }
+  if(document.readyState==='complete') nudge(); else window.addEventListener('load',nudge);
+  requestAnimationFrame(nudge);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(nudge);
   function apply(){
     const s=(q.value||'').trim().toLowerCase();
     document.querySelectorAll('tbody tr[data-filter]').forEach(tr=>{
